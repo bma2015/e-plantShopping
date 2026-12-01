@@ -1,9 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css'
 import CartItem from './CartItem';
+import { useDispatch } from 'react-redux';
+import { addItem } from './CartSlice';
+
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
+    const [addedtoCart, setAddedToCart] = useState({});
+
+    const dispatch = useDispatch();
+
+    const handleAddToCart = ((plant) => {
+        dispatch(addItem(plant));
+        setAddedToCart((prevState) => ({
+            ...prevState,
+            [plant.name]: true
+        }));
+    });
 
     const plantsArray = [
         {
@@ -274,7 +288,30 @@ function ProductList({ onHomeClick }) {
             </div>
             {!showCart ? (
                 <div className="product-grid">
-
+                    {plantsArray.map((c, index) => (
+                        <div key={index}>
+                        <h1>
+                            <div>{c.category}</div>
+                        </h1>
+                        <div className="product-list">
+                            {c.plants.map((p, plantIndex) => (
+                                <div className="product-card" key={plantIndex}>
+                                <img src={p.image}
+                                     className="product-image"
+                                     alt={p.name}
+                                />
+                                <div className="product-title">{p.name}</div>
+                                <div className="product-description">{p.description}</div>
+                                <div className="product-cost">{p.cost}</div>
+                                <button className="product-button"
+                                        onClick={() => handleAddToCart(p)}>
+                                            Add to Cart
+                                </button>
+                                </div>
+                            ))}
+                        </div>
+                        </div>
+                    ))}
 
                 </div>
             ) : (
