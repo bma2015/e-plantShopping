@@ -7,7 +7,7 @@ import { addItem } from './CartSlice';
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
-    const [addedtoCart, setAddedToCart] = useState({});
+    const [addedToCart, setAddedToCart] = useState({});
 
     const dispatch = useDispatch();
 
@@ -304,7 +304,7 @@ function ProductList({ onHomeClick }) {
                                 <div className="product-description">{p.description}</div>
                                 <div className="product-cost">{p.cost}</div>
                                 <button className="product-button"
-                                        disabled = {p.name in addedtoCart}
+                                        disabled = {p.name in addedToCart && addedToCart[p.name]}
                                         onClick={() => handleAddToCart(p)}>
                                             Add to Cart
                                 </button>
