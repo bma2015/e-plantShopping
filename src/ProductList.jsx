@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './ProductList.css'
 import CartItem from './CartItem';
 import { useDispatch } from 'react-redux';
-import { addItem } from './CartSlice';
+import { addItem, getItems } from './CartSlice';
 
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
@@ -266,6 +266,16 @@ function ProductList({ onHomeClick }) {
         e.preventDefault();
         setShowCart(false);
     };
+
+    const checkForDisabled = async (plantName) => {
+        const plantItems = dispatch(getItems({plantName}));
+        if (plantItems.length === 0) {
+            return false;
+        }
+
+        return true;
+    }
+
     return (
         <div>
             <div className="navbar" style={styleObj}>
@@ -304,7 +314,7 @@ function ProductList({ onHomeClick }) {
                                 <div className="product-description">{p.description}</div>
                                 <div className="product-cost">{p.cost}</div>
                                 <button className="product-button"
-                                        disabled = {p.name in addedToCart && addedToCart[p.name]}
+                                        disabled = {p.name in addedToCart && checkForDisabled(p.name)}
                                         onClick={() => handleAddToCart(p)}>
                                             Add to Cart
                                 </button>

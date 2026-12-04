@@ -6,6 +6,11 @@ export const CartSlice = createSlice({
     items: [], // Initialize items as an empty array
   },
   reducers: {
+    getItems: (state, action) => {
+        const name = action.payload;
+        const existingItems = state.items.find(item => item.name === name);
+        return existingItems;
+    },
     addItem: (state, action) => {
         const {name, image, cost} = action.payload;
         const existingItem = state.items.find(item => item.name === name);
@@ -28,6 +33,6 @@ export const CartSlice = createSlice({
   },
 });
 
-export const { addItem, removeItem, updateQuantity } = CartSlice.actions;
+export const { addItem, removeItem, updateQuantity, getItems } = CartSlice.actions;
 
 export default CartSlice.reducer;
